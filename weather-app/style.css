@@ -1,0 +1,336 @@
+/* Reset and Base Styles */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: #1e293b;
+  /* Light blue gradient background */
+  background: linear-gradient(135deg, #dbeafe 0%, #93c5fd 50%, #60a5fa 100%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 24px 16px;
+}
+
+.app-container {
+  width: 100%;
+  max-width: 520px;
+}
+
+/* Header & Search Area */
+.app-header {
+  margin-bottom: 18px;
+}
+
+.header-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.app-header h1 {
+  font-size: 1.85rem;
+  font-weight: 700;
+  color: #0f172a;
+  letter-spacing: -0.02em;
+}
+
+.date-time {
+  font-size: 0.9rem;
+  color: #1e3a8a;
+  margin-top: 4px;
+  font-weight: 500;
+}
+
+.unit-btn {
+  padding: 8px 14px;
+  border: none;
+  border-radius: 10px;
+  background-color: #ffffff;
+  color: #1d4ed8;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+  transition: transform 0.15s ease, background-color 0.2s ease;
+}
+
+.unit-btn:hover {
+  background-color: #eff6ff;
+  transform: translateY(-1px);
+}
+
+/* Search Form */
+.search-form {
+  display: flex;
+  gap: 10px;
+}
+
+.search-input {
+  flex: 1;
+  padding: 13px 16px;
+  border: 2px solid transparent;
+  border-radius: 12px;
+  background-color: #ffffff;
+  font-size: 1rem;
+  color: #0f172a;
+  outline: none;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08);
+  transition: border-color 0.2s ease;
+}
+
+.search-input:focus {
+  border-color: #2563eb;
+}
+
+.search-btn {
+  padding: 13px 22px;
+  border: none;
+  border-radius: 12px;
+  background-color: #2563eb;
+  color: #ffffff;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(37, 99, 235, 0.28);
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.search-btn:hover {
+  background-color: #1d4ed8;
+  transform: translateY(-1px);
+}
+
+/* Search History */
+.history-section {
+  margin-top: 14px;
+  background-color: rgba(255, 255, 255, 0.65);
+  padding: 10px 14px;
+  border-radius: 12px;
+}
+
+.history-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.history-title {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #334155;
+}
+
+.clear-history-btn {
+  border: none;
+  background: transparent;
+  color: #dc2626;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.clear-history-btn:hover {
+  text-decoration: underline;
+}
+
+.history-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.history-chip {
+  padding: 6px 12px;
+  border: none;
+  border-radius: 999px;
+  background-color: #ffffff;
+  color: #1e40af;
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06);
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.history-chip:hover {
+  background-color: #dbeafe;
+  transform: translateY(-1px);
+}
+
+/* Status Boxes (Loading & Error) */
+.status-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 14px 18px;
+  border-radius: 14px;
+  margin-bottom: 16px;
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+.loading-box {
+  background-color: #ffffff;
+  color: #1d4ed8;
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
+}
+
+.error-box {
+  background-color: #fee2e2;
+  color: #b91c1c;
+  border: 1px solid #fecaca;
+}
+
+.spinner {
+  width: 18px;
+  height: 18px;
+  border: 3px solid #bfdbfe;
+  border-top-color: #2563eb;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* White Weather Information Card */
+.weather-card {
+  background-color: #ffffff;
+  border-radius: 22px;
+  padding: 28px;
+  box-shadow: 0 18px 40px rgba(15, 23, 42, 0.12);
+}
+
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+.city-name {
+  font-size: 1.55rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.weather-condition {
+  font-size: 1.05rem;
+  color: #64748b;
+  margin-top: 4px;
+  font-weight: 500;
+}
+
+.weather-icon {
+  width: 78px;
+  height: 78px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.temp-row {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  margin: 18px 0 24px;
+  flex-wrap: wrap;
+}
+
+.current-temp {
+  font-size: 3.4rem;
+  font-weight: 800;
+  color: #1d4ed8;
+  line-height: 1;
+}
+
+.feels-like {
+  font-size: 1rem;
+  color: #475569;
+  font-weight: 500;
+}
+
+/* 4-Card Details Grid */
+.details-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+
+.detail-item {
+  background-color: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.detail-label {
+  font-size: 0.82rem;
+  color: #64748b;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.detail-value {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+/* Footer */
+.app-footer {
+  text-align: center;
+  margin-top: 18px;
+  font-size: 0.85rem;
+  color: #1e3a8a;
+}
+
+/* Utility */
+.hidden {
+  display: none;
+}
+
+/* Responsive Design for Mobile */
+@media (max-width: 480px) {
+  .app-header h1 {
+    font-size: 1.5rem;
+  }
+
+  .search-form {
+    flex-direction: column;
+  }
+
+  .search-btn {
+    width: 100%;
+  }
+
+  .weather-card {
+    padding: 22px 18px;
+  }
+
+  .current-temp {
+    font-size: 2.8rem;
+  }
+
+  .details-grid {
+    grid-template-columns: 1fr;
+  }
+}

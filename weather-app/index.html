@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Weather Forecast App</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app-container">
+    <!-- Application Header -->
+    <header class="app-header">
+      <div class="header-top">
+        <div>
+          <h1>Weather Forecast</h1>
+          <p id="currentDateTime" class="date-time">Loading date &amp; time...</p>
+        </div>
+        <button
+          type="button"
+          id="unitToggleBtn"
+          class="unit-btn"
+          aria-label="Toggle between Celsius and Fahrenheit"
+        >
+          °C / °F
+        </button>
+      </div>
+
+      <!-- City Search Form -->
+      <form id="searchForm" class="search-form" autocomplete="off">
+        <input
+          type="text"
+          id="cityInput"
+          class="search-input"
+          placeholder="Enter city name (e.g., London, Tokyo, Mumbai)..."
+          aria-label="City name"
+        />
+        <button type="submit" id="searchBtn" class="search-btn">Search</button>
+      </form>
+
+      <!-- Search History Section -->
+      <div id="historySection" class="history-section hidden">
+        <div class="history-header">
+          <span class="history-title">Recent Searches:</span>
+          <button type="button" id="clearHistoryBtn" class="clear-history-btn">Clear</button>
+        </div>
+        <div id="historyList" class="history-list"></div>
+      </div>
+    </header>
+
+    <!-- Loading Indicator -->
+    <div id="loadingMessage" class="status-box loading-box hidden" role="status">
+      <span class="spinner" aria-hidden="true"></span>
+      <span>Fetching real-time weather data...</span>
+    </div>
+
+    <!-- Error Message -->
+    <div id="errorMessage" class="status-box error-box hidden" role="alert"></div>
+
+    <!-- White Weather Information Card -->
+    <section id="weatherCard" class="weather-card hidden" aria-live="polite">
+      <div class="card-top">
+        <div>
+          <h2 id="cityName" class="city-name">--</h2>
+          <p id="weatherCondition" class="weather-condition">--</p>
+        </div>
+        <div id="weatherIcon" class="weather-icon" aria-hidden="true"></div>
+      </div>
+
+      <div class="temp-row">
+        <span id="currentTemp" class="current-temp">--°C</span>
+        <span id="feelsLike" class="feels-like">Feels like --°C</span>
+      </div>
+
+      <div class="details-grid">
+        <div class="detail-item">
+          <span class="detail-label">Humidity</span>
+          <span id="humidity" class="detail-value">--%</span>
+        </div>
+
+        <div class="detail-item">
+          <span class="detail-label">Wind Speed</span>
+          <span id="windSpeed" class="detail-value">-- km/h</span>
+        </div>
+
+        <div class="detail-item">
+          <span class="detail-label">Max Temp</span>
+          <span id="maxTemp" class="detail-value">--°C</span>
+        </div>
+
+        <div class="detail-item">
+          <span class="detail-label">Min Temp</span>
+          <span id="minTemp" class="detail-value">--°C</span>
+        </div>
+      </div>
+    </section>
+
+    <footer class="app-footer">
+      <p>Real-time weather data powered by <strong>Open-Meteo API</strong></p>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
