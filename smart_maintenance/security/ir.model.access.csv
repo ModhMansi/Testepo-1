@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_asset_equipment_user,asset.equipment.user,model_asset_equipment,base.group_user,1,1,1,0
+access_asset_equipment_admin,asset.equipment.admin,model_asset_equipment,base.group_system,1,1,1,1
+access_asset_maintenance_request_user,asset.maintenance.request.user,model_asset_maintenance_request,base.group_user,1,1,1,0
+access_asset_maintenance_request_admin,asset.maintenance.request.admin,model_asset_maintenance_request,base.group_system,1,1,1,1

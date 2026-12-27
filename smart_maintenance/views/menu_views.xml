@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_smart_maintenance_root"
+              name="Smart Maintenance"
+              sequence="50"/>
+
+    <menuitem id="menu_asset_equipment"
+              name="Equipment"
+              parent="menu_smart_maintenance_root"
+              action="action_asset_equipment"
+              sequence="10"/>
+
+    <menuitem id="menu_asset_maintenance_request"
+              name="Maintenance Requests"
+              parent="menu_smart_maintenance_root"
+              action="action_asset_maintenance_request"
+              sequence="20"/>
+</odoo>

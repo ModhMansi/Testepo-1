@@ -1,0 +1,194 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Search View -->
+    <record id="view_asset_equipment_search" model="ir.ui.view">
+        <field name="name">asset.equipment.search</field>
+        <field name="model">asset.equipment</field>
+        <field name="arch" type="xml">
+            <search string="Search Equipment">
+                <field name="name"/>
+                <field name="serial_number"/>
+                <field name="assigned_user_id"/>
+                <filter string="Under Warranty" name="filter_under_warranty" domain="[('is_under_warranty', '=', True)]"/>
+                <filter string="Warranty Expired" name="filter_warranty_expired" domain="[('is_under_warranty', '=', False)]"/>
+                <separator/>
+                <filter string="Draft" name="filter_draft" domain="[('status', '=', 'draft')]"/>
+                <filter string="Active" name="filter_active" domain="[('status', '=', 'active')]"/>
+                <filter string="Under Maintenance" name="filter_under_maintenance" domain="[('status', '=', 'under_maintenance')]"/>
+                <filter string="Scrapped" name="filter_scrapped" domain="[('status', '=', 'scrapped')]"/>
+                <group expand="0" string="Group By">
+                    <filter string="Status" name="group_by_status" context="{'group_by': 'status'}"/>
+                    <filter string="Assigned Employee" name="group_by_assigned_user" context="{'group_by': 'assigned_user_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- List (Tree) View -->
+    <record id="view_asset_equipment_tree" model="ir.ui.view">
+        <field name="name">asset.equipment.tree</field>
+        <field name="model">asset.equipment</field>
+        <field name="arch" type="xml">
+            <tree string="Equipment">
+                <field name="name"/>
+                <field name="serial_number"/>
+                <field name="purchase_date"/>
+                <field name="warranty_expiry_date"/>
+                <field name="is_under_warranty" widget="boolean"/>
+                <field name="assigned_user_id" widget="many2one_avatar_user"/>
+                <field name="maintenance_request_count" string="Requests"/>
+                <field name="status" widget="badge"
+                       decoration-info="status == 'draft'"
+                       decoration-success="status == 'active'"
+                       decoration-warning="status == 'under_maintenance'"
+                       decoration-muted="status == 'scrapped'"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Form View -->
+    <record id="view_asset_equipment_form" model="ir.ui.view">
+        <field name="name">asset.equipment.form</field>
+        <field name="model">asset.equipment</field>
+        <field name="arch" type="xml">
+            <form string="Equipment">
+                <header>
+                    <button name="action_set_active" type="object" string="Set Active"
+                            class="btn-primary" invisible="status not in ('draft', 'under_maintenance')"/>
+                    <button name="action_set_under_maintenance" type="object" string="Under Maintenance"
+                            invisible="status not in ('draft', 'active')"/>
+                    <button name="action_set_scrapped" type="object" string="Scrap"
+                            invisible="status == 'scrapped'"
+                            confirm="Are you sure you want to mark this equipment as Scrapped?"/>
+                    <button name="action_set_draft" type="object" string="Reset to Draft"
+                            invisible="status == 'draft'"/>
+                    <field name="status" widget="statusbar"
+                           statusbar_visible="draft,active,under_maintenance,scrapped"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_maintenance_requests"
+                                type="object"
+                                class="oe_stat_button"
+                                icon="fa-wrench">
+                            <field name="maintenance_request_count"
+                                   widget="statinfo"
+                                   string="Maintenance"/>
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1>
+                            <field name="name" placeholder="e.g. CNC Milling Machine"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group string="Asset Details">
+                            <field name="serial_number"/>
+                            <field name="assigned_user_id" widget="many2one_avatar_user"/>
+                        </group>
+                        <group string="Dates &amp; Warranty">
+                            <field name="purchase_date"/>
+                            <field name="warranty_expiry_date"/>
+                            <field name="is_under_warranty" readonly="1"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Maintenance Requests" name="maintenance_requests">
+                            <field name="maintenance_request_ids"
+                                   context="{'default_equipment_id': id}">
+                                <tree string="Maintenance Requests">
+                                    <field name="name"/>
+                                    <field name="priority" widget="priority"/>
+                                    <field name="scheduled_date"/>
+                                    <field name="user_id" widget="many2one_avatar_user"/>
+                                    <field name="stage" widget="badge"
+                                           decoration-info="stage == 'new'"
+                                           decoration-warning="stage == 'in_progress'"
+                                           decoration-success="stage == 'repaired'"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <!-- Kanban View -->
+    <record id="view_asset_equipment_kanban" model="ir.ui.view">
+        <field name="name">asset.equipment.kanban</field>
+        <field name="model">asset.equipment</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="status" class="o_kanban_small_column">
+                <field name="name"/>
+                <field name="serial_number"/>
+                <field name="warranty_expiry_date"/>
+                <field name="is_under_warranty"/>
+                <field name="assigned_user_id"/>
+                <field name="maintenance_request_count"/>
+                <field name="status"/>
+                <templates>
+                    <t t-name="kanban-box">
+                        <div class="oe_kanban_global_click">
+                            <div class="o_kanban_record_top mb-2">
+                                <div class="o_kanban_record_headings">
+                                    <strong class="o_kanban_record_title">
+                                        <field name="name"/>
+                                    </strong>
+                                    <div class="text-muted small">
+                                        SN: <field name="serial_number"/>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="o_kanban_record_body">
+                                <div t-if="record.warranty_expiry_date.raw_value" class="mb-1">
+                                    <span t-if="record.is_under_warranty.raw_value"
+                                          class="badge text-bg-success">Under Warranty</span>
+                                    <span t-else=""
+                                          class="badge text-bg-danger">Warranty Expired</span>
+                                </div>
+                                <div t-if="record.warranty_expiry_date.raw_value" class="small text-muted">
+                                    Warranty until: <field name="warranty_expiry_date"/>
+                                </div>
+                            </div>
+                            <div class="o_kanban_record_bottom mt-2">
+                                <div class="oe_kanban_bottom_left">
+                                    <span class="badge rounded-pill text-bg-light">
+                                        <i class="fa fa-wrench me-1" title="Maintenance Requests"/>
+                                        <field name="maintenance_request_count"/>
+                                    </span>
+                                </div>
+                                <div class="oe_kanban_bottom_right">
+                                    <field name="assigned_user_id" widget="many2one_avatar_user"/>
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <!-- Action -->
+    <record id="action_asset_equipment" model="ir.actions.act_window">
+        <field name="name">Equipment</field>
+        <field name="res_model">asset.equipment</field>
+        <field name="view_mode">kanban,tree,form</field>
+        <field name="search_view_id" ref="view_asset_equipment_search"/>
+        <field name="context">{'search_default_group_by_status': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Register your first equipment asset
+            </p>
+            <p>
+                Track serial numbers, purchase dates, warranty expiry dates, and maintenance history.
+            </p>
+        </field>
+    </record>
+</odoo>
